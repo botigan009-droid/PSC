@@ -1,0 +1,194 @@
+<html>
+<head>
+<title>WebScope - Pilot Software Corporation</title>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<HTA:APPLICATION
+ ID="WebScope"
+ APPLICATIONNAME="WebScope"
+ BORDER="thick"
+ BORDERSTYLE="normal"
+ CAPTION="yes"
+ MAXIMIZEBUTTON="yes"
+ MINIMIZEBUTTON="yes"
+ SHOWINTASKBAR="yes"
+ SINGLEINSTANCE="yes"
+ SYSMENU="yes"
+ WINDOWSTATE="normal"
+ SCROLL="no">
+<style type="text/css">
+body { margin:0; background:#c0c0c0; color:#000000; font:11px Tahoma,Arial,sans-serif; }
+#menubar { height:22px; padding:3px 4px 0 4px; border-bottom:1px solid #808080; }
+.menuitem { padding:3px 8px; cursor:default; }
+#topbar { height:43px; padding:4px 7px; border-top:1px solid #ffffff; border-bottom:1px solid #808080; }
+#brand { float:left; width:145px; color:#173d79; font:bold 22px Arial; }
+#brand small { display:block; color:#555555; font:9px Tahoma; }
+#toolbar { margin-left:148px; padding-top:3px; white-space:nowrap; }
+.navbutton { width:57px; height:34px; margin-right:2px; font:10px Tahoma; }
+#addressbar { height:29px; padding:4px 7px; border-bottom:1px solid #808080; }
+#url { width:78%; height:19px; font:12px Arial; }
+#go { width:45px; height:23px; }
+#viewbox { position:absolute; left:4px; top:111px; right:4px; bottom:23px; background:#ffffff; border:2px inset #ffffff; }
+#homepage { position:absolute; left:0; top:0; width:100%; height:100%; overflow:auto; background:#ffffff; }
+#webview { position:absolute; left:0; top:0; width:100%; height:100%; display:none; background:#ffffff; }
+#statusbar { position:absolute; left:0; bottom:0; width:100%; height:19px; padding:3px 7px 0 7px; border-top:1px solid #ffffff; }
+#rightstatus { position:absolute; right:14px; top:3px; color:#333333; }
+</style>
+<script language="JavaScript">
+function item(n) {
+  return document.all[n];
+}
+function setStatus(s) {
+  item("statusText").innerText = s;
+}
+function getAddress() {
+  return item("url").value;
+}
+function setAddress(s) {
+  item("url").value = s;
+}
+function showHome() {
+  item("homePanel").style.display = "block";
+  item("browserFrame").style.display = "none";
+  setAddress("about:home");
+  setStatus("Welcome to WebScope");
+}
+function goToAddress() {
+  var u;
+  u = getAddress();
+  if (u == "") return;
+  if (u == "about:home") {
+    showHome();
+    return;
+  }
+  if (u.indexOf("://") < 0 && u.indexOf("file:") != 0 && u.indexOf("about:") != 0) {
+    if (u.indexOf(".") >= 0) {
+      u = "http://" + u;
+    } else {
+      u = "http://www.google.com/search?q=" + escape(u);
+    }
+  }
+  setAddress(u);
+  item("homePanel").style.display = "none";
+  item("browserFrame").style.display = "block";
+  setStatus("Opening " + u);
+  item("browserFrame").src = u;
+}
+function goBack() {
+  if (item("browserFrame").style.display == "none") return;
+  try {
+    window.frames("browserFrame").history.back();
+    setStatus("Back");
+  } catch(e) {
+    setStatus("Back is not available");
+  }
+}
+function goForward() {
+  if (item("browserFrame").style.display == "none") return;
+  try {
+    window.frames("browserFrame").history.forward();
+    setStatus("Forward");
+  } catch(e) {
+    setStatus("Forward is not available");
+  }
+}
+function stopPage() {
+  if (item("browserFrame").style.display == "none") return;
+  try {
+    window.frames("browserFrame").document.execCommand("Stop");
+  } catch(e) {
+  }
+  setStatus("Stopped");
+}
+function refreshPage() {
+  if (item("browserFrame").style.display == "none") {
+    showHome();
+    return;
+  }
+  try {
+    window.frames("browserFrame").location.reload();
+    setStatus("Refreshing");
+  } catch(e) {
+    setStatus("Refresh");
+  }
+}
+function addressKey() {
+  if (window.event.keyCode == 13) {
+    goToAddress();
+    return false;
+  }
+  return true;
+}
+function showAbout() {
+  alert("WebScope 1.3\nPilot Software Corporation\n\nExplore the World Wide Web.\n\nWindows 98 Edition");
+}
+function initBrowser() {
+  showHome();
+}
+</script>
+</head>
+<body onload="initBrowser()">
+<div id="menubar">
+<span class="menuitem" onclick="showAbout()">File</span>
+<span class="menuitem" onclick="showAbout()">Edit</span>
+<span class="menuitem" onclick="showHome()">View</span>
+<span class="menuitem" onclick="showAbout()">Favorites</span>
+<span class="menuitem" onclick="showAbout()">Help</span>
+</div>
+<div id="topbar">
+<div id="brand">WebScope<small>Pilot Software Corporation</small></div>
+<div id="toolbar">
+<button class="navbutton" onclick="goBack()">&#9664;<br>Back</button>
+<button class="navbutton" onclick="goForward()">&#9654;<br>Forward</button>
+<button class="navbutton" onclick="stopPage()">Stop</button>
+<button class="navbutton" onclick="refreshPage()">Refresh</button>
+<button class="navbutton" onclick="showHome()">Home</button>
+</div>
+</div>
+<div id="addressbar">
+<b>Address:</b>
+<input type="text" id="url" value="about:home" onkeydown="return addressKey()">
+<button id="go" onclick="goToAddress()">Go</button>
+</div>
+<div id="viewbox">
+<div id="homePanel">
+<table width="100%" cellpadding="0" cellspacing="0">
+<tr>
+<td style="padding:18px 22px 10px 22px; border-bottom:2px solid #173d79;">
+<font face="Arial" size="6" color="#173d79"><b>WebScope</b></font><br>
+<b>Explore the World Wide Web.</b><br>
+<font size="2" color="#555555">Pilot Software Corporation</font>
+</td>
+<td align="right" valign="top" style="padding:20px; border-bottom:2px solid #173d79;">
+<font face="Arial" size="5" color="#173d79"><b>PSC</b></font>
+</td>
+</tr>
+</table>
+<div style="padding:18px 22px;">
+<font face="Arial" size="4" color="#173d79"><b>Welcome to WebScope 1.3</b></font>
+<p>One window. A world of information.</p>
+<table width="82%" bgcolor="#eef2f8" border="1" bordercolor="#9aa9bd" cellpadding="10">
+<tr><td>
+<b>Getting started</b>
+<ul>
+<li>Type a web address in the Address bar.</li>
+<li>Press Enter or click Go.</li>
+<li>Use Back, Forward and Home to browse.</li>
+</ul>
+</td></tr>
+</table>
+<h3>Places to visit</h3>
+<p><a href="http://info.cern.ch/" target="browserFrame">The first website</a></p>
+<p><a href="http://example.com/" target="browserFrame">Example Domain</a></p>
+<p><a href="http://neverssl.com/" target="browserFrame">NeverSSL</a></p>
+<hr>
+<font size="2" color="#666666">WebScope 1.3 | Pilot Software Corporation | Windows 98 Edition</font>
+</div>
+</div>
+<iframe id="browserFrame" name="browserFrame" src="about:blank" frameborder="0"></iframe>
+</div>
+<div id="statusbar">
+<span id="statusText">Ready</span>
+<span id="rightstatus">Internet Zone &nbsp; | &nbsp; WebScope 1.3</span>
+</div>
+</body>
+</html>
